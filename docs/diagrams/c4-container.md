@@ -20,7 +20,7 @@ C4Container
 
         Container(report_svc, "Report Copilot Service", "Python, FastAPI", "t2sql engine + SQL validator + executor + insights generator")
 
-        Container(rag_svc, "RAG Service", "Python, LangChain", "Embedding + vector search (Qdrant) + reranking + answer generation")
+        Container(rag_svc, "RAG Service", "Python, LangChain", "Dense+sparse embedding + hybrid search (Qdrant) + reranking + answer generation")
 
         Container(sd_adapter, "ServiceDesk Adapter", "Python", "Дефлекция (KB + similar), генерация заявки, dedup, routing")
 
@@ -50,7 +50,7 @@ C4Container
     Rel(report_svc, llm, "t2sql + insights generation", "HTTPS")
     Rel(report_svc, postgres, "SQL execution (read-only)", "TCP")
     Rel(rag_svc, llm, "Answer generation", "HTTPS")
-    Rel(rag_svc, qdrant, "Vector search + payload filtering", "HTTP/gRPC")
+    Rel(rag_svc, qdrant, "Hybrid search + payload filtering", "HTTP/gRPC")
 
     Rel(sd_adapter, llm, "Ticket generation, routing", "HTTPS")
     Rel(sd_adapter, rag_svc, "Дефлекция через KB", "Internal")

@@ -50,7 +50,7 @@ flowchart TB
         subgraph RAG [RAG Service]
             qr[Query Rewriter LLM]
             embedder[Embedder]
-            vec_search[Qdrant Search]
+            vec_search[Qdrant Hybrid Search]
             reranker[Reranker]
             answer_gen[Answer Gen LLM]
         end
@@ -105,7 +105,7 @@ flowchart TB
 
     %% Data storage flows
     sql_exec <-->|read-only SQL| pg
-    vec_search <-->|embedding search + payload filters| qdrant
+    vec_search <-->|hybrid retrieval + payload filters| qdrant
     planner & responder <-->|session state| redis
     dedup <-->|similar tickets / dedup| qdrant
 
@@ -186,8 +186,8 @@ flowchart LR
 | 1. User query | NL текст | — | Да (audit_log) |
 | 2. Query rewrite | Query | Rewritten query | Нет |
 | 3. Embedding | Rewritten query | Vector (1536-dim) | Нет (transient) |
-| 4. Vector search | Vector + role payload filter | Top-10 chunks | Нет (source_ids в логе) |
-| 5. Reranking | 10 chunks | Top-5 chunks | Нет |
+| 4. Hybrid search | Dense + sparse query + role payload filter | Top-20 candidates | Нет (source_ids в логе) |
+| 5. Reranking | 20 candidates | Top-5 chunks | Нет |
 | 6. Answer gen | 5 chunks + query | Answer + source refs | Нет (summary в audit_log) |
 
 ### ServiceDesk

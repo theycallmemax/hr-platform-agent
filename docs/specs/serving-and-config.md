@@ -116,7 +116,7 @@ class Settings(BaseSettings):
     # RAG
     chunk_size: int = 512
     chunk_overlap: int = 64
-    retrieval_top_k: int = 10
+    retrieval_top_k: int = 20
     rerank_top_n: int = 5
     similarity_threshold: float = 0.3
     
